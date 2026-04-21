@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time-reaction</title>
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+    <script>
+      let state = "start";
+      let startTime = 0;
+      let reactionTime = 0;
+      let waitTimeout;
+
+      function setup() {
+        createCanvas(800, 800);
+        textAlign(CENTER, CENTER);
+        textSize(28);
+      }
+
+      function draw() {
+        if (state === "start") {
+          background(255);
+          showButton(startButton);
+        }
+
+        if (state === "waiting") {
+          background(180);
+          fill(0);
+          text("Așteaptă culoarea verde...", width / 2, height / 2);
+        }
+
+        if (state === "ready") {
+          background("green");
+          fill(255);
+          text("CLICK!", width / 2, height / 2);
+        }
+
+        if (state === "result") {
+          background("green");
+          fill(255);
+          text(`Bravo!\n${reactionTime} ms`, width / 2, height / 2);
+        }
+
+        if (state === "tooSoon") {
+          background("red");
+          fill(255);
+          text("Prea devreme!\nÎncearcă din nou", width / 2, height / 2);
+        }
+      }
+
+      function mousePressed() {
+        if (state === "start") {
+          if (startButton.isClicked()) {
+            startWaiting();
+          }
+        } else if (state === "waiting") {
+          clearTimeout(waitTimeout);
+          state = "tooSoon";
+        } else if (state === "ready") {
+          reactionTime = millis() - startTime;
+          state = "result";
+        } else {
+          state = "start";
+        }
+      }
+
+      function keyPressed() {
+        if (key === " ") {
+          if (state === "start") startWaiting();
+        }
+        if (key === "r" || key === "R") {
+          state = "start";
+        }
+      }
+
+      function startWaiting() {
+        state = "waiting";
+
+        let randomTime = random(2000, 5000);
+
+        waitTimeout = setTimeout(() => {
+          state = "ready";
+          startTime = millis();
+        }, randomTime);
+      }
+
+      const startButton = {
+        x: 300,
+        y: 350,
+        width: 440,
+        height: 80,
+        color: "#e6d3a3",
+        text: "Testează viteza de reacție",
+        textColor: "black",
+
+        isClicked: function () {
+          return (
+            mouseX >= this.x &&
+            mouseX <= this.x + this.width &&
+            mouseY >= this.y &&
+            mouseY <= this.y + this.height
+          );
+        },
+      };
+      function showButton(button) {
+        fill(button.color);
+        rect(button.x, button.y, button.width, button.height);
+
+        fill(button.textColor);
+        textAlign(CENTER, CENTER); // important!
+        text(
+          button.text,
+          button.x + button.width / 2 + 20,
+          button.y + button.height / 2,
+        );
+      }
+    </script>
+  </body>
+</html>

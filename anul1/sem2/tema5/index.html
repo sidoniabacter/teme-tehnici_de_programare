@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar System</title>
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+    <script>
+      function setup() {
+        createCanvas(1500, 740);
+      }
+      function draw() {
+        background("white");
+
+        // orbite
+
+        noFill();
+        stroke(0);
+
+        ellipse(750, 370, 430, 350);
+        ellipse(750, 370, 540, 370);
+        ellipse(750, 370, 640, 400);
+        ellipse(750, 370, 740, 430);
+        ellipse(750, 370, 850, 450);
+        ellipse(750, 370, 970, 470);
+        ellipse(750, 370, 1100, 490);
+        ellipse(750, 370, 1230, 520);
+        ellipse(750, 370, 1350, 550);
+
+        // Planetele pe orbite
+        // Planeta 1 – orbită 1, puțin mai sus
+        fill("blue");
+        circle(965, 360, 30); // y = 370 → 360
+
+        // Planeta 2 – orbită 2, puțin mai jos
+        fill("red");
+        circle(480, 380, 40); // y = 370 → 380
+
+        // Planeta 3 – orbită 3, puțin mai sus
+        fill("green");
+        circle(1070, 360, 35);
+
+        // Planeta 4 – orbită 4, puțin mai jos
+        fill("orange");
+        circle(380, 390, 50);
+
+        // Planeta 5 – orbită 5, puțin mai sus
+        fill("purple");
+        circle(1175, 350, 35);
+
+        // Planeta 6 – orbită 6, puțin mai jos
+        fill("pink");
+        circle(265, 380, 40);
+
+        // Planeta 7 – orbită 7, puțin mai sus
+        fill("lightblue");
+        circle(1300, 360, 29);
+
+        // Planeta 8 – orbită 8, puțin mai jos
+        fill("brown");
+        circle(135, 390, 30);
+
+        // Planeta 9 – orbită 9, puțin mai sus
+        fill("yellow");
+        circle(1425, 360, 35);
+
+        // sun
+        fill("yellow");
+        circle(750, 370, 90);
+        // raze
+        fill("yellow");
+        // sus
+        triangle(740, 300, 760, 300, 750, 260);
+
+        // jos
+        triangle(740, 440, 760, 440, 750, 480);
+
+        // stanga
+        triangle(680, 360, 680, 380, 640, 370);
+
+        // dreapta
+        triangle(820, 360, 820, 380, 860, 370);
+
+        // diagonala stanga sus
+        triangle(700, 320, 710, 310, 670, 290);
+
+        // diagonala dreapta sus
+        triangle(790, 310, 800, 320, 830, 290);
+
+        // diagonala stanga jos
+        triangle(700, 420, 710, 430, 670, 450);
+
+        // diagonala dreapta jos
+        triangle(790, 430, 800, 420, 830, 450);
+      }
+    </script>
+  </body>
+</html>

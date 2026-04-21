@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tema 6</title>
+  </head>
+  <body>
+    <script src="https://cdn.jsdelivr.net/npm/p5@1.11.11/lib/p5.min.js"></script>
+    <script>
+      function setup() {
+        createCanvas(800, 800);
+      }
+      function draw() {
+        background("white");
+        myMatrix();
+      }
+
+      function myMatrix() {
+        let matrix1 = [
+          [
+            { x: 100, color: "lightgreen", value: 1 },
+            { x: 160, color: "gray", value: 2 },
+            { x: 220, color: "blue", value: 3 },
+          ],
+          [
+            { x: 100, color: "darkgray", value: 8 },
+            { x: 160, color: "lightpurple", value: 9 },
+            { x: 220, color: "yellow", value: 10 },
+          ],
+          [
+            { x: 100, color: "pink", value: 15 },
+            { x: 160, color: "lightgreen", value: 16 },
+            { x: 220, color: "grey", value: 17 },
+          ],
+        ];
+
+        let matrix2 = [
+          [
+            { x: 100, color: "pink", value: 5 },
+            { x: 160, color: "orange", value: 6 },
+            { x: 220, color: "red", value: 7 },
+          ],
+          [
+            { x: 100, color: "lightblue", value: 12 },
+            { x: 160, color: "yellow", value: 13 },
+            { x: 220, color: "pink", value: 14 },
+          ],
+          [
+            { x: 100, color: "lightgrey", value: 19 },
+            { x: 160, color: "red", value: 20 },
+            { x: 220, color: "lightblue", value: 21 },
+          ],
+        ];
+
+        //  calcul suma
+        let result = matrix1.map((row, i) =>
+          row.map((cell, j) => ({
+            x: cell.x,
+            color: cell.color,
+            value: cell.value + matrix2[i][j].value,
+          })),
+        );
+
+        let startY = 100;
+        let startX1 = 100;
+        let startX2 = 300;
+        let startX3 = 520;
+
+        let colWidth = 60;
+        let rowHeight = 60;
+
+        //matrix1 (stânga)
+        matrix1.forEach((row, i) => {
+          row.forEach((sq, j) => {
+            let x = startX1 + j * colWidth;
+            let y = startY + i * rowHeight;
+
+            fill(sq.color);
+            square(x, y, 50);
+            fill("black");
+            textSize(16);
+            text(sq.value, x + 15, y + 30);
+          });
+        });
+
+        // matrix2 (mijloc)
+        matrix2.forEach((row, i) => {
+          row.forEach((sq, j) => {
+            let x = startX2 + j * colWidth;
+            let y = startY + i * rowHeight;
+
+            fill(sq.color);
+            square(x, y, 50);
+            fill("black");
+            textSize(16);
+            text(sq.value, x + 15, y + 30);
+          });
+        });
+
+        // rezultat (dreapta)
+        result.forEach((row, i) => {
+          row.forEach((sq, j) => {
+            let x = startX3 + j * colWidth;
+            let y = startY + i * rowHeight;
+
+            fill("lightgreen");
+            square(x, y, 50);
+            fill("black");
+            textSize(16);
+            text(sq.value, x + 15, y + 30);
+          });
+        });
+        textSize(40);
+        fill("black");
+
+        text("+", 273, 200);
+        text("=", 483, 200);
+      }
+    </script>
+  </body>
+</html>
